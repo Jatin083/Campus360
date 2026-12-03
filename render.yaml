@@ -1,0 +1,23 @@
+# Render blueprint for the Campus360 API (Express + Socket.io).
+# Render > New > Blueprint > pick this repo. Fill MONGO_URI when asked.
+services:
+  - type: web
+    name: campus360-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false # paste your MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://campus360-beta.vercel.app
+      # Loads the demo departments, rooms and the four demo accounts when the database is empty
+      - key: SEED_DEMO
+        value: 'true'

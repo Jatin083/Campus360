@@ -16,7 +16,9 @@ async function main() {
   }
 
   const inMemory = await connectDB();
-  if (inMemory) await seed({ quiet: true });
+  // In-memory development databases always get demo data; a real database only when SEED_DEMO=true
+  // (seed() skips itself when users already exist, so real data is never touched).
+  if (inMemory || process.env.SEED_DEMO === 'true') await seed({ quiet: !process.env.SEED_DEMO });
 
   const app = createApp();
   const server = http.createServer(app);
