@@ -1,18 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { errMsg } from '../lib/api';
 import { Alert, Field, Spinner } from '../components/ui';
 import AuthShell from './AuthShell';
+import DemoAccounts from '../components/DemoAccounts';
 
-// Seeded demo accounts (see server/src/seed.js). Shown only in development.
-const DEMO = [
-  ['Student', 'Jatin', 'student@campus360.edu'],
-  ['Faculty', 'Shweta Prakash', 'faculty@campus360.edu'],
-  ['Service team', 'Ravi Kumar', 'maintenance@campus360.edu'],
-  ['Admin', 'Priya Admin', 'admin@campus360.edu'],
-];
 
 export default function Login() {
   const { login } = useAuth();
@@ -56,25 +49,10 @@ export default function Login() {
         </p>
       </form>
 
-      {import.meta.env.DEV && (
-        <div className="mt-10">
-          <p className="mb-2 text-xs text-muted">Demo accounts, development only</p>
-          <div className="card divide-y divide-line overflow-hidden">
-            {DEMO.map(([role, name, email]) => (
-              <button
-                key={email}
-                type="button"
-                className="group flex h-11 w-full items-center gap-3 px-4 text-left transition-colors hover:bg-raised"
-                onClick={() => setForm({ email, password: 'password123' })}
-              >
-                <span className="w-24 shrink-0 text-[13px] text-secondary">{role}</span>
-                <span className="flex-1 truncate text-sm text-primary">{name}</span>
-                <ArrowRight size={14} strokeWidth={1.5} className="text-muted transition-transform duration-150 group-hover:translate-x-0.5" />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="mt-10">
+        <p className="mb-2 text-[13px] text-secondary">Or try the demo as any role</p>
+        <DemoAccounts compact />
+      </div>
     </AuthShell>
   );
 }

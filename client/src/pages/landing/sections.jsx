@@ -121,25 +121,10 @@ export function Hero() {
   const yTicket = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -150]);
 
   return (
-    <section ref={ref} className="grain relative overflow-hidden pb-24 pt-32 lg:min-h-[100svh] lg:pb-16 lg:pt-36">
-      {/* #1 Grainy gradient: campus colours, softly blurred, with the paper grain on top */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-[10%] -top-[20%] h-[70vh] w-[60vw] rounded-full bg-lawn opacity-35 blur-[120px]" />
-        <div className="absolute right-[18%] top-[30%] h-[42vh] w-[34vw] rounded-full bg-sun opacity-30 blur-[110px]" />
-        <div className="absolute -bottom-[10%] right-[0%] h-[40vh] w-[30vw] rounded-full bg-brick opacity-20 blur-[120px]" />
-      </div>
+    <section ref={ref} className="relative overflow-hidden border-b border-line pb-24 pt-32 lg:min-h-[100svh] lg:pb-16 lg:pt-36">
 
       <div className="relative z-10 mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div>
-          <motion.p
-            className="mono mb-6 flex items-center gap-2 text-xs text-secondary"
-            initial={reduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            <span className="dot bg-brick" />
-            Built for SGT University, Gurugram
-          </motion.p>
           <BlurIn text="The service desk for the SGT campus" className="font-display text-[clamp(44px,6.4vw,84px)] leading-[1.0] text-primary" delay={0.1} />
           <motion.p
             className="mt-6 max-w-[520px] text-[17px] leading-[28px] text-secondary"
@@ -163,14 +148,6 @@ export function Hero() {
               See how it works
             </Link>
           </motion.div>
-          <motion.p
-            className="mono mt-10 text-xs text-muted"
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.95 }}
-          >
-            High-priority requests get a 24-hour deadline
-          </motion.p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[560px] lg:h-[620px]">
@@ -370,7 +347,6 @@ export function Deadlines() {
   return (
     <section id="deadlines" className="mx-auto max-w-[1240px] px-5 py-28 sm:px-8">
       <div className="mb-14 max-w-[680px]">
-        <p className="mono mb-4 text-xs text-muted">Deadlines</p>
         <h2 className="font-display text-[clamp(36px,4.6vw,60px)] leading-[1.04]">Every request gets a deadline the moment it is raised</h2>
         <p className="mt-5 max-w-[520px] text-[16px] leading-[26px] text-secondary">An hourly check flags anything past its deadline, so slow departments show up in the numbers.</p>
       </div>
@@ -420,7 +396,7 @@ export function Close() {
 /** One step of the workflow as a full card, for the stacking scroll cards. */
 export function StepCard({ step }) {
   return (
-    <article className="grid h-full gap-10 overflow-hidden rounded-[24px] border border-line p-8 sm:p-12 lg:grid-cols-2 lg:items-center" style={{ background: step.tone, boxShadow: 'var(--shadow-float)' }}>
+    <article className="grid h-full gap-10 overflow-hidden rounded-[24px] border border-line p-8 sm:p-12 lg:grid-cols-2 lg:items-center" style={{ background: 'var(--c-surface)', boxShadow: 'var(--shadow-float)' }}>
       <div>
         <p className="mono text-sm text-muted">{step.n}</p>
         <h3 className="font-display mt-4 text-[clamp(30px,3.4vw,46px)] leading-[1.06]">{step.title}</h3>

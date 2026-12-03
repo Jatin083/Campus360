@@ -12,7 +12,9 @@
 @theme {
   --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  /* Geist for everything, as in Agent Team; Instrument Serif only for the footer wordmark */
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
 
   /* Surfaces */
   --color-body: var(--c-body);
@@ -437,8 +439,12 @@ html.lenis body {
 }
 .font-display {
   font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.font-serif {
+  font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.01em;
 }
 @keyframes marquee {
   from {

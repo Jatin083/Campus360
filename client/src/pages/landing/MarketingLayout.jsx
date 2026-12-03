@@ -151,7 +151,7 @@ function Footer() {
         <span>2026</span>
       </div>
       {/* Fade-out wordmark */}
-      <p aria-hidden="true" className="fade-wordmark font-display pointer-events-none mt-6 select-none text-center text-[clamp(96px,22vw,340px)] leading-[0.8] text-pine">
+      <p aria-hidden="true" className="fade-wordmark font-serif pointer-events-none mt-6 select-none text-center text-[clamp(96px,22vw,340px)] leading-[0.8] text-pine">
         Campus360
       </p>
     </footer>
@@ -185,19 +185,17 @@ export default function MarketingLayout({ children }) {
   );
 }
 
-/** A page heading in the same voice on every public page. */
-export function PageIntro({ eyebrow, title, lead, children }) {
+/** A page heading in the same voice on every public page. With `aside`, the page's visual sits beside it. */
+export function PageIntro({ eyebrow, title, lead, children, aside }) {
   return (
-    <section className="grain relative overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-44">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-[10%] -top-[30%] h-[60vh] w-[50vw] rounded-full bg-lawn opacity-25 blur-[120px]" />
-        <div className="absolute right-[20%] top-[10%] h-[30vh] w-[26vw] rounded-full bg-sun opacity-20 blur-[110px]" />
-      </div>
-      <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-8">
-        <p className="mono mb-5 text-xs text-muted">{eyebrow}</p>
-        <h1 className="font-display max-w-[900px] text-[clamp(44px,6vw,80px)] leading-[1.0] text-primary">{title}</h1>
-        {lead && <p className="mt-6 max-w-[600px] text-[17px] leading-[28px] text-secondary">{lead}</p>}
-        {children}
+    <section className="border-b border-line pb-16 pt-32 sm:pb-24 sm:pt-40">
+      <div className={`mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-12 px-5 sm:px-8 ${aside ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20' : ''}`}>
+        <div>
+          <h1 className="font-display max-w-[900px] text-[clamp(40px,5.4vw,72px)] leading-[1.04] text-primary">{title}</h1>
+          {lead && <p className="mt-6 max-w-[560px] text-[17px] leading-[28px] text-secondary">{lead}</p>}
+          {children}
+        </div>
+        {aside && <div className="min-w-0">{aside}</div>}
       </div>
     </section>
   );

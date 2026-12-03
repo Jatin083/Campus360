@@ -165,7 +165,6 @@ function Matrix() {
   return (
     <section className="border-t border-line bg-paper/60">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8">
-        <p className="mono mb-4 text-xs text-muted">Permissions</p>
         <h2 className="font-display max-w-[640px] text-[clamp(32px,3.8vw,50px)] leading-[1.06]">Who can do what</h2>
         <p className="mt-4 max-w-[520px] text-[16px] leading-[26px] text-secondary">The server checks every action against this table, so a student can never assign a request and staff can only move the jobs given to them.</p>
         <div className="card mt-12 overflow-x-auto">

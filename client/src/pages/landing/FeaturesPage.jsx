@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useInView } from 'motion/react';
 import { Bell, Check, CheckCircle2, MapPin } from 'lucide-react';
 import MarketingLayout, { PageIntro } from './MarketingLayout';
 import { Close, MiniChart } from './sections';
+import { TryDemo } from './HowPage';
 import { CountUp } from '../../components/ui';
 import { EASE, spring, useReducedMotion } from '../../lib/motion';
 import { sound } from '../../lib/sound';
@@ -291,111 +292,76 @@ function AnalyticsVisual() {
   );
 }
 
-const ROWS = [
-  {
-    id: 'requests',
-    eyebrow: 'Service requests',
-    title: 'Every request finds its team on its own',
-    body: 'Each category is tied to one department, so a sparking socket reaches maintenance and a dead Wi-Fi point reaches IT without anyone forwarding it.',
-    facts: ['Up to three photos per request', 'Deadline set by priority', 'A ticket number to quote'],
-    visual: <RoutingVisual />,
-    hint: 'Point at a category',
-  },
-  {
-    id: 'bookings',
-    eyebrow: 'Facility booking',
-    title: 'Labs, halls and courts, booked by the hour',
-    body: 'Pick a room and a day and see what is free. The server checks every slot again before it saves, so two people never get the same hour.',
-    facts: ['Seven rooms and courts in the demo', 'Up to 4 hours per booking', 'Open up to 60 days ahead'],
-    visual: <BookingVisual />,
-    hint: 'Tap the hours',
-  },
-  {
-    id: 'notices',
-    eyebrow: 'Notices and events',
-    title: 'Notices that reach only the people they are for',
-    body: 'Faculty and admins choose a role, a department or a year. First-years in Computer Science see their lab orientation; nobody else has to scroll past it.',
-    facts: ['Pinned notices stay on top', 'Events carry a date and time', 'Old notices hide on their expiry date'],
-    visual: <NoticeVisual />,
-    hint: 'Change the audience',
-  },
-  {
-    id: 'lost-found',
-    eyebrow: 'Lost and found',
-    title: 'Post what you found, and the owner claims it',
-    body: 'A photo and a place is enough. The owner says how they know it is theirs, you get an email, and you mark it returned when it is handed over.',
-    facts: ['Search by type and place', 'One claim per person', 'Returned items leave the list'],
-    visual: <LostVisual />,
-    hint: 'Try the claim',
-  },
-  {
-    id: 'alerts',
-    eyebrow: 'Notifications',
-    title: 'The right person hears about it at once',
-    body: 'Assignments, status changes, bookings and notices arrive live in the app. The ones that need action also go out by email.',
-    facts: ['Live in-app alerts', 'Email on assignment and status change', 'Overdue high priority goes to the head'],
-    visual: <AlertsVisual />,
-  },
-  {
-    id: 'analytics',
-    eyebrow: 'Analytics',
-    title: 'The admin sees where requests get stuck',
-    body: 'Open load by department, average time to resolve, deadlines missed and ratings, week by week. Ratings of two stars or less wait for review.',
-    facts: ['Weekly raised and resolved trend', 'Load by department and priority', 'Low ratings flagged for review'],
-    visual: <AnalyticsVisual />,
-  },
+export const ROWS = [
+  { id: 'requests', name: 'Service requests', title: 'Every request finds its team on its own', body: 'Each category belongs to one department, so a sparking socket reaches maintenance and a dead Wi-Fi point reaches IT without anyone forwarding it.', meta: 'Up to 3 photos · deadline by priority · a ticket number to quote', visual: <RoutingVisual /> },
+  { id: 'bookings', name: 'Facility booking', title: 'Labs, halls and courts, booked by the hour', body: 'Pick a room and see what is free. The server checks the slot again before it saves, so two people never get the same hour.', meta: 'Up to 4 hours · open 60 days ahead', visual: <BookingVisual />, span: 'lg:col-span-2' },
+  { id: 'notices', name: 'Notices and events', title: 'Notices reach only the people they are for', body: 'Target a role, a department or a year. Old notices hide on their expiry date.', meta: 'Pinned notices stay on top', visual: <NoticeVisual /> },
+  { id: 'lost-found', name: 'Lost and found', title: 'Post what you found, and the owner claims it', body: 'A photo and a place is enough. The owner says how they know it is theirs.', meta: 'One claim per person', visual: <LostVisual /> },
+  { id: 'alerts', name: 'Notifications', title: 'The right person hears about it at once', body: 'Assignments, status changes, bookings and notices arrive live in the app. The ones that need action also go out by email.', meta: 'Live in the app · email when action is needed', visual: <AlertsVisual />, span: 'lg:col-span-2' },
+  { id: 'analytics', name: 'Analytics', title: 'The admin sees where requests get stuck', body: 'Open load by department, average time to resolve, deadlines missed and ratings, week by week. Ratings of two stars or less wait for review.', meta: 'Weekly trend · load by department · low ratings', visual: <AnalyticsVisual />, wide: true },
 ];
 
-function FeatureRow({ row, i }) {
-  const flip = i % 2 === 1;
+/** The page's own index: what is on it, in order. */
+function Index() {
   return (
-    <section id={row.id} className={`border-t border-line ${i % 2 === 1 ? 'bg-paper/60' : ''}`}>
-      <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-20">
-        <div className={flip ? 'lg:order-2' : ''}>
-          <p className="mono mb-4 text-xs text-muted">
-            {String(i + 1).padStart(2, '0')} · {row.eyebrow}
-          </p>
-          <h2 className="font-display text-[clamp(32px,3.8vw,50px)] leading-[1.06]">{row.title}</h2>
-          <p className="mt-5 max-w-[480px] text-[16px] leading-[26px] text-secondary">{row.body}</p>
-          <ul className="mt-6 space-y-2">
-            {row.facts.map((f) => (
-              <li key={f} className="flex items-center gap-2.5 text-[14px] text-primary">
-                <Check size={14} strokeWidth={2} className="shrink-0 text-accent" />
-                {f}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={flip ? 'lg:order-1' : ''}>
-          {row.visual}
-        </div>
+    <ol className="divide-y divide-line border-y border-line">
+      {ROWS.map((r, i) => (
+        <li key={r.id}>
+          <a href={`#${r.id}`} className="group flex items-baseline gap-5 py-4 transition-colors hover:text-primary">
+            <span className="mono w-6 shrink-0 text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
+            <span className="flex-1 text-[17px] text-primary">{r.name}</span>
+            <span className="text-[13px] text-muted transition-transform duration-150 group-hover:translate-x-0.5">View</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Lead({ row }) {
+  return (
+    <section id={row.id} className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20">
+      <div>
+        <h2 className="font-display text-[clamp(32px,3.8vw,48px)] leading-[1.08]">{row.title}</h2>
+        <p className="mt-4 max-w-[480px] text-[16px] leading-[26px] text-secondary">{row.body}</p>
       </div>
+      {row.visual}
+    </section>
+  );
+}
+
+export function Cell({ row, n }) {
+  return (
+    <section id={row.id} className={`flex flex-col bg-body p-6 sm:p-8 ${row.span || ''} ${row.wide ? 'lg:col-span-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center lg:gap-16' : ''}`}>
+      <div className="mb-8">
+        <h3 className="max-w-[440px] text-[22px] leading-[1.25] text-primary">{row.title}</h3>
+        <p className="mt-2 max-w-[460px] text-[15px] leading-[24px] text-secondary">{row.body}</p>
+      </div>
+      <div className="mt-auto">{row.visual}</div>
     </section>
   );
 }
 
 export default function FeaturesPage() {
+  const [lead, ...rest] = ROWS;
   return (
     <MarketingLayout>
       <PageIntro
         eyebrow="Features"
-        title="Six parts of campus life, in one place"
-        lead="Service requests are the heart of Campus360. Bookings, notices, lost and found, alerts and analytics sit next to them, so nobody hunts through four WhatsApp groups."
-      >
-        <nav className="mt-10 flex flex-wrap gap-2" aria-label="Jump to a feature">
-          {ROWS.map((r) => (
-            <a key={r.id} href={`#${r.id}`} className="chip">
-              {r.eyebrow}
-            </a>
+        title="Requests first, and the rest of campus next to them"
+        lead="Service requests are the heart of Campus360. Bookings, notices, lost and found, alerts and analytics sit beside them, so nobody hunts through four WhatsApp groups."
+        aside={<Index />}
+      />
+      <Lead row={lead} />
+      <div className="border-y border-line">
+        <div className="mx-auto grid max-w-[1240px] gap-px bg-line lg:grid-cols-3">
+          {rest.map((r, i) => (
+            <Cell key={r.id} row={r} n={i + 2} />
           ))}
-        </nav>
-      </PageIntro>
-      {ROWS.map((row, i) => (
-        <FeatureRow key={row.id} row={row} i={i} />
-      ))}
-      <div className="pt-24">
-        <Close />
+        </div>
       </div>
+      <TryDemo />
+      <Close />
     </MarketingLayout>
   );
 }
