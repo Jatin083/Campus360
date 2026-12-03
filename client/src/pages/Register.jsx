@@ -15,7 +15,10 @@ export default function Register() {
   const [done, setDone] = useState('');
 
   useEffect(() => {
-    api.get('/departments?type=academic').then((r) => setDepartments(r.data)).catch(() => {});
+    api
+      .get('/departments?type=academic')
+      .then((r) => setDepartments(Array.isArray(r.data) ? r.data : []))
+      .catch(() => setDepartments([]));
   }, []);
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });

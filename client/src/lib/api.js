@@ -11,7 +11,17 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    // A host with no API behind it (e.g. a static deploy) answers /api with its HTML page.
+    // Treat anything that is not JSON as a failed request, so pages never render HTML as data.
+    const type = res.headers?.['content-type'] || '';
+    if (!type.includes('application/json')) {
+      const err = new Error('Campus360 could not reach the server. Try again in a moment');
+      err.config = res.config;
+      return Promise.reject(err);
+    }
+    return res;
+  },
   (err) => {
     if (err.response?.status === 401 && !err.config.url.includes('/auth/login')) {
       localStorage.removeItem('c360_token');
@@ -24,7 +34,7 @@ api.interceptors.response.use(
 /** Human message from an axios error. */
 export function errMsg(err) {
   if (err?.response?.data?.msg) return err.response.data.msg;
-  if (!err?.response || err.response.status >= 500) return 'Campus360 could not reach the server. Try again in a moment';
+  if (!err?.response || err.response.status >= 500 || err.response.status === 405) return 'Campus360 could not reach the server. Try again in a moment';
   return 'Something went wrong. Try again';
 }
 
