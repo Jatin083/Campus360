@@ -29,8 +29,8 @@ export default function Login() {
   };
 
   return (
-    <AuthShell title="Log in to Campus360" subtitle="Use your college email">
-      <form onSubmit={submit} className="space-y-4">
+    <AuthShell title="Log in to Campus360" subtitle="Use the email you signed up with">
+      <form onSubmit={submit} className="space-y-3.5">
         <Alert>{error}</Alert>
         <Field label="Email">
           <input className="input h-10" type="email" required autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
@@ -41,7 +41,7 @@ export default function Login() {
         <button className="btn-primary btn-lg w-full" disabled={busy}>
           {busy ? <Spinner className="border-white/30 border-t-white" /> : 'Log in'}
         </button>
-        <p className="pt-2 text-center text-[13px] text-secondary">
+        <p className="pt-1 text-center text-[13px] text-secondary">
           New to Campus360?{' '}
           <Link to="/register" className="text-primary underline decoration-line-strong underline-offset-4 hover:decoration-primary">
             Create an account
@@ -49,8 +49,8 @@ export default function Login() {
         </p>
       </form>
 
-      <div className="mt-10">
-        <p className="mb-2 text-[13px] text-secondary">Or try the demo as any role</p>
+      <div className="mt-7 border-t border-line pt-5">
+        <p className="mb-2.5 text-[13px] text-secondary">Or try the demo as any role</p>
         <DemoAccounts compact />
       </div>
     </AuthShell>

@@ -45,21 +45,23 @@ export default function Register() {
   };
 
   return (
-    <AuthShell title="Create your account" subtitle="For students and faculty. The admin adds service team accounts">
-      <form onSubmit={submit} className="space-y-4">
+    <AuthShell wide title="Create your account" subtitle="For students and faculty. The admin adds service team accounts">
+      <form onSubmit={submit} className="space-y-3.5">
         <Alert>{error}</Alert>
         <Alert kind="ok">{done}</Alert>
         <Segmented id="role" value={form.role} onChange={(role) => setForm({ ...form, role })} options={[['student', 'Student'], ['faculty', 'Faculty']]} />
-        <Field label="Full name">
-          <input className="input h-10" required autoComplete="name" value={form.name} onChange={set('name')} />
-        </Field>
-        <Field label="College email">
-          <input className="input h-10" type="email" required autoComplete="email" value={form.email} onChange={set('email')} />
-        </Field>
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <Field label="Full name">
+            <input className="input h-10" required autoComplete="name" value={form.name} onChange={set('name')} />
+          </Field>
+          <Field label="College email">
+            <input className="input h-10" type="email" required autoComplete="email" value={form.email} onChange={set('email')} />
+          </Field>
+        </div>
         <Field label="Password" hint="At least 6 characters">
           <input className="input h-10" type="password" required minLength={6} autoComplete="new-password" value={form.password} onChange={set('password')} />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           <Field label="Department">
             <select className="input h-10" value={form.department} onChange={set('department')}>
               <option value="">Select</option>
@@ -89,7 +91,7 @@ export default function Register() {
         <button className="btn-primary btn-lg w-full" disabled={busy}>
           {busy ? <Spinner className="border-white/30 border-t-white" /> : 'Create account'}
         </button>
-        <p className="pt-2 text-center text-[13px] text-secondary">
+        <p className="pt-1 text-center text-[13px] text-secondary">
           Already have an account?{' '}
           <Link to="/login" className="text-primary underline decoration-line-strong underline-offset-4 hover:decoration-primary">
             Log in

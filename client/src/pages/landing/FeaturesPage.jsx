@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import { Bell, Check, CheckCircle2, MapPin } from 'lucide-react';
 import MarketingLayout, { PageIntro } from './MarketingLayout';
+import { BentoCard, BookingDemo, LostDemo, AlertsDemo, SectionHead } from './blocks';
 import { Close, MiniChart } from './sections';
 import { TryDemo } from './HowPage';
 import { CountUp } from '../../components/ui';
@@ -44,8 +45,8 @@ function RoutingVisual() {
       <div>
         <p className="mb-3 text-xs text-muted">Goes to</p>
         <ul className="space-y-1.5">
-          {DEPTS.map((d) => (
-            <li key={d} className="relative flex h-10 items-center rounded-lg px-3 text-sm">
+          {DEPTS.map((d, i) => (
+            <li key={d} className="hv-slide relative flex h-10 items-center rounded-lg px-3 text-sm" style={{ '--d': `${i * 80}ms` }}>
               {d === dept && <motion.span layoutId="route-hit" className="absolute inset-0 rounded-lg border border-accent bg-surface" transition={spring} />}
               <span className={`relative ${d === dept ? 'text-primary' : 'text-muted'}`}>{d}</span>
               {d === dept && <Check size={14} strokeWidth={2} className="relative ml-auto text-accent" />}
@@ -58,7 +59,7 @@ function RoutingVisual() {
 }
 
 const HOURS = ['08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19'];
-const BOOKED = { '10': 'DBMS practical, Shweta Prakash', '11': 'DBMS practical, Shweta Prakash', '15': 'Project group, Aisha Khan' };
+const BOOKED = { '10': 'DBMS practical, Faculty Demo', '11': 'DBMS practical, Faculty Demo', '15': 'Project group, Aisha Khan' };
 
 function BookingVisual() {
   const [pick, setPick] = useState(['13']);
@@ -129,10 +130,11 @@ function NoticeVisual() {
       <p className="mt-1 text-[13px] text-secondary">Computer Lab 1 and 2, bring your ID card</p>
       <p className="mb-2 mt-6 text-xs text-muted">Who sees it</p>
       <div className="flex flex-wrap gap-2">
-        {chips.map(([k, l]) => (
+        {chips.map(([k, l], i) => (
           <button
             key={k}
-            className="chip"
+            style={{ '--d': `${i * 80}ms` }}
+            className="chip hv-pop"
             aria-pressed={on[k]}
             onClick={() => {
               sound.click();
@@ -279,8 +281,8 @@ function AnalyticsVisual() {
           ['Open', '12'],
           ['Avg. to resolve', '21.4h'],
           ['Avg. rating', '3.86'],
-        ].map(([k, v]) => (
-          <div key={k}>
+        ].map(([k, v], i) => (
+          <div key={k} className="hv-pop" style={{ '--d': `${i * 90}ms` }}>
             <p className="text-xs text-secondary">{k}</p>
             <p className="num mt-1 text-[22px] text-primary">{v}</p>
           </div>
@@ -293,11 +295,11 @@ function AnalyticsVisual() {
 }
 
 export const ROWS = [
-  { id: 'requests', name: 'Service requests', title: 'Every request finds its team on its own', body: 'Each category belongs to one department, so a sparking socket reaches maintenance and a dead Wi-Fi point reaches IT without anyone forwarding it.', meta: 'Up to 3 photos · deadline by priority · a ticket number to quote', visual: <RoutingVisual /> },
+  { id: 'requests', name: 'Service requests', title: 'Each category goes to one team', body: 'Each category belongs to one department, so a sparking socket reaches maintenance and a dead Wi-Fi point reaches IT without anyone forwarding it.', meta: 'Up to 3 photos · deadline by priority · a ticket number to quote', visual: <RoutingVisual /> },
   { id: 'bookings', name: 'Facility booking', title: 'Labs, halls and courts, booked by the hour', body: 'Pick a room and see what is free. The server checks the slot again before it saves, so two people never get the same hour.', meta: 'Up to 4 hours · open 60 days ahead', visual: <BookingVisual />, span: 'lg:col-span-2' },
   { id: 'notices', name: 'Notices and events', title: 'Notices reach only the people they are for', body: 'Target a role, a department or a year. Old notices hide on their expiry date.', meta: 'Pinned notices stay on top', visual: <NoticeVisual /> },
   { id: 'lost-found', name: 'Lost and found', title: 'Post what you found, and the owner claims it', body: 'A photo and a place is enough. The owner says how they know it is theirs.', meta: 'One claim per person', visual: <LostVisual /> },
-  { id: 'alerts', name: 'Notifications', title: 'The right person hears about it at once', body: 'Assignments, status changes, bookings and notices arrive live in the app. The ones that need action also go out by email.', meta: 'Live in the app · email when action is needed', visual: <AlertsVisual />, span: 'lg:col-span-2' },
+  { id: 'alerts', name: 'Notifications', title: 'Alerts reach the next person in the chain', body: 'Assignments, status changes, bookings and notices arrive live in the app. The ones that need action also go out by email.', meta: 'Live in the app · email when action is needed', visual: <AlertsVisual />, span: 'lg:col-span-2' },
   { id: 'analytics', name: 'Analytics', title: 'The admin sees where requests get stuck', body: 'Open load by department, average time to resolve, deadlines missed and ratings, week by week. Ratings of two stars or less wait for review.', meta: 'Weekly trend · load by department · low ratings', visual: <AnalyticsVisual />, wide: true },
 ];
 
@@ -318,48 +320,34 @@ function Index() {
   );
 }
 
-function Lead({ row }) {
-  return (
-    <section id={row.id} className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20">
-      <div>
-        <h2 className="font-display text-[clamp(32px,3.8vw,48px)] leading-[1.08]">{row.title}</h2>
-        <p className="mt-4 max-w-[480px] text-[16px] leading-[26px] text-secondary">{row.body}</p>
-      </div>
-      {row.visual}
-    </section>
-  );
-}
-
-export function Cell({ row, n }) {
-  return (
-    <section id={row.id} className={`flex flex-col bg-body p-6 sm:p-8 ${row.span || ''} ${row.wide ? 'lg:col-span-3 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center lg:gap-16' : ''}`}>
-      <div className="mb-8">
-        <h3 className="max-w-[440px] text-[22px] leading-[1.25] text-primary">{row.title}</h3>
-        <p className="mt-2 max-w-[460px] text-[15px] leading-[24px] text-secondary">{row.body}</p>
-      </div>
-      <div className="mt-auto">{row.visual}</div>
-    </section>
-  );
-}
-
+/** Every feature as a bento card, wide and narrow cards alternating so each row is full. */
 export default function FeaturesPage() {
-  const [lead, ...rest] = ROWS;
+  const [requests, bookings, notices, lost, alerts, analytics] = ROWS;
   return (
     <MarketingLayout>
       <PageIntro
         eyebrow="Features"
-        title="Requests first, and the rest of campus next to them"
-        lead="Service requests are the heart of Campus360. Bookings, notices, lost and found, alerts and analytics sit beside them, so nobody hunts through four WhatsApp groups."
+        title="Requests, bookings, notices and lost and found"
+        lead="Service requests come first. Room bookings, notices, lost and found, alerts and the admin's reports sit in the same app, behind the same login."
         aside={<Index />}
       />
-      <Lead row={lead} />
-      <div className="border-y border-line">
-        <div className="mx-auto grid max-w-[1240px] gap-px bg-line lg:grid-cols-3">
-          {rest.map((r, i) => (
-            <Cell key={r.id} row={r} n={i + 2} />
-          ))}
+      <section className="shell py-20 lg:py-24">
+        <SectionHead title="Six parts, one login" lead="Each card works like the real screen: pick a room, claim a lost item, watch an alert reach the next person." />
+        <div className="grid gap-5 lg:grid-cols-3">
+          <BentoCard id={requests.id} row={requests} className="lg:col-span-2">{requests.visual}</BentoCard>
+          <BentoCard id={notices.id} row={notices}>{notices.visual}</BentoCard>
+          <BentoCard id={lost.id} row={lost}>
+            <LostDemo />
+          </BentoCard>
+          <BentoCard id={bookings.id} row={bookings} className="lg:col-span-2">
+            <BookingDemo />
+          </BentoCard>
+          <BentoCard id={alerts.id} row={alerts} className="lg:col-span-2">
+            <AlertsDemo />
+          </BentoCard>
+          <BentoCard id={analytics.id} row={analytics}>{analytics.visual}</BentoCard>
         </div>
-      </div>
+      </section>
       <TryDemo />
       <Close />
     </MarketingLayout>

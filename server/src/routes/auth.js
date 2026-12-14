@@ -8,14 +8,26 @@ const rateLimit = require('express-rate-limit');
 const HttpError = require('../utils/httpError');
 const { notify } = require('../services/notify');
 
-// Slow down password guessing and sign-up spam: 20 tries per 15 minutes per address.
-const authLimiter = rateLimit({
+// Slow down password guessing. Only failed logins count, so a whole class sharing one
+// college IP can sign in to the demo accounts again and again: 30 failures per 15 minutes.
+const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
+  limit: 30,
+  skipSuccessfulRequests: true,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test',
+  message: { msg: 'Too many failed attempts. Wait 15 minutes and try again' },
+});
+
+// Sign-up spam: 20 new accounts per hour per address.
+const registerLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
   limit: 20,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   skip: () => process.env.NODE_ENV === 'test',
-  message: { msg: 'Too many attempts. Wait 15 minutes and try again' },
+  message: { msg: 'Too many sign-ups from this network. Try again in an hour' },
 });
 
 async function withDepartment(user) {
@@ -26,7 +38,7 @@ async function withDepartment(user) {
 // POST /api/auth/register - self sign-up is open to students and faculty only.
 router.post(
   '/register',
-  authLimiter,
+  registerLimiter,
   [
     body('name').trim().notEmpty().withMessage('Name is required'),
     body('email').isEmail().withMessage('A valid email is required').trim().toLowerCase(),
@@ -72,7 +84,7 @@ router.post(
 // POST /api/auth/login
 router.post(
   '/login',
-  authLimiter,
+  loginLimiter,
   [body('email').isEmail().withMessage('A valid email is required').trim().toLowerCase(), body('password').notEmpty().withMessage('Password is required')],
   validate,
   async (req, res) => {

@@ -58,114 +58,133 @@ export function SoundToggle() {
 /* ------------------------------------------------------------------ hero */
 
 const ROWS = [
-  ['C360-4F2A1', 'Fan not working in Room 214', 'In progress', 'var(--c-warning)', '14h left'],
-  ['C360-4F29C', 'Wi-Fi drops in the reading room', 'Assigned', 'var(--c-text-2)', '20h left'],
-  ['C360-4F287', 'Projector will not start, CR-105', 'Resolved', 'var(--c-success)', '2h ago'],
-  ['C360-4F271', 'Tap leaking, Block B washroom', 'Raised', 'var(--c-info)', '3d left'],
+  ['C360-4F2A1', 'Fan not working in Room 214', 'Boys Hostel B', 'Electrical', 'In progress', 'var(--c-warning)', '14h left'],
+  ['C360-4F29C', 'Wi-Fi drops in the reading room', 'Central Library', 'IT and network', 'Assigned', 'var(--c-text-2)', '20h left'],
+  ['C360-4F287', 'Projector will not start', 'CR-105', 'Electrical', 'Resolved', 'var(--c-success)', '2h ago'],
+  ['C360-4F271', 'Tap leaking in the washroom', 'Block B', 'Plumbing', 'Raised', 'var(--c-info)', '3d left'],
+  ['C360-4F266', 'Mess menu missing on the board', 'Mess 2', 'Mess and food', 'Raised', 'var(--c-info)', '6d left'],
 ];
 
-/** A still of the real app: the admin overview the visitor will use. */
+const TRAIL = [
+  ['Raised by Jatin', 'High priority, 24-hour deadline', '08:52', 'var(--c-info)'],
+  ['Assigned to Ravi Kumar', 'Maintenance, by the admin', '09:20', 'var(--c-text-2)'],
+  ['Work started', 'Regulator ordered from the store', '10:05', 'var(--c-warning)'],
+];
+
+/** The product at true size: the request list beside the open ticket, in one app window. */
 export function AppWindow() {
+  const [open, setOpen] = useState(0);
+  const row = ROWS[open];
   return (
-    <div className="overflow-hidden rounded-[18px] border border-line bg-surface" style={{ boxShadow: 'var(--shadow-float)' }}>
+    <div className="group overflow-hidden rounded-[18px] border border-line bg-surface" style={{ boxShadow: 'var(--shadow-float)' }}>
       <div className="flex h-11 items-center gap-3 border-b border-line px-4">
         <LogoMark size={16} />
-        <span className="text-[13px] text-secondary">Overview</span>
-        <span className="mono ml-auto text-[11px] text-muted">November 2026</span>
+        <span className="text-[13px] text-primary">Requests</span>
+        <span className="text-[13px] text-muted">Maintenance</span>
+        <span className="mono ml-auto text-[11px] text-muted">5 open</span>
       </div>
-      <div className="grid grid-cols-3 divide-x divide-line border-b border-line">
-        {[
-          ['To assign', '3'],
-          ['Open', '12'],
-          ['Overdue', '1'],
-        ].map(([k, v], i) => (
-          <div key={k} className="px-4 py-3">
-            <p className="text-[11px] text-secondary">{k}</p>
-            <p className={`num mt-1 text-xl ${i === 2 ? 'text-danger' : 'text-primary'}`}>{v}</p>
+      <div className="grid md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <ul className="divide-y divide-line border-line md:border-r">
+          {ROWS.map(([id, title, where, , st, tone, due], i) => (
+            <li key={id}>
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                className={`flex w-full items-start gap-3 px-5 py-3.5 text-left transition-colors ${open === i ? 'bg-accent-soft' : 'hover:bg-raised'}`}
+              >
+                <span className="dot hv-pop mt-1.5 shrink-0" style={{ background: tone, '--d': `${i * 70}ms` }} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[14px] text-primary">{title}</span>
+                  <span className="mt-0.5 block truncate text-[11px] text-secondary">{where} · {st}</span>
+                </span>
+                <span className="mono shrink-0 pt-0.5 text-[10px] text-muted">{due}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden flex-col p-5 md:flex">
+          <p className="mono text-[11px] text-muted">{row[0]}</p>
+          <p className="mt-1 text-[16px] leading-[1.3] text-primary">{row[1]}</p>
+          <p className="mt-1 text-[12px] text-secondary">{row[2]} · {row[3]}</p>
+          <div className="mt-4 grid grid-cols-4 gap-1">
+            {['Raised', 'Assigned', 'Working', 'Fixed'].map((s, i) => (
+              <div key={s}>
+                <div className="h-1 rounded-full" style={{ background: i <= 2 ? 'var(--c-accent)' : 'var(--c-line-strong)' }} />
+                <p className="mt-1.5 text-[10px] text-secondary">{s}</p>
+              </div>
+            ))}
           </div>
-        ))}
+          <ol className="mt-5 space-y-3">
+            {TRAIL.map(([t, sub, time, tone]) => (
+              <li key={t} className="flex gap-3">
+                <span className="dot mt-1.5 shrink-0" style={{ background: tone }} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[12px] text-primary">{t}</span>
+                  <span className="block text-[11px] text-secondary">{sub}</span>
+                </span>
+                <span className="mono text-[10px] text-muted">{time}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-auto flex items-center gap-2 pt-5">
+            <span className="btn-primary h-8 px-3 text-[12px]">Mark resolved</span>
+            <span className="btn-secondary h-8 px-3 text-[12px]">Add a note</span>
+            <span className="mono ml-auto rounded-full bg-raised px-2 py-1 text-[10px] text-secondary">{row[6]}</span>
+          </div>
+        </div>
       </div>
-      <ul className="divide-y divide-line">
-        {ROWS.map(([id, title, st, tone, due]) => (
-          <li key={id} className="flex items-center gap-3 px-4 py-2.5">
-            <span className="mono hidden w-[78px] shrink-0 text-[10px] text-muted sm:block">{id}</span>
-            <span className="min-w-0 flex-1 truncate text-[12px] text-primary">{title}</span>
-            <span className="inline-flex w-[78px] shrink-0 items-center gap-1.5 text-[11px] text-secondary">
-              <span className="dot" style={{ background: tone }} />
-              {st}
-            </span>
-            <span className="mono w-[52px] shrink-0 text-right text-[10px] text-muted">{due}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
 
 export function Hero() {
   const go = useCurtain();
-  const ref = useRef(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  // #11 Parallax hero: the window and the ticket drift at different speeds as the hero leaves.
-  // Only on wide screens, where the two sit side by side; stacked on a phone they would collide.
-  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const on = () => setWide(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  const still = reduced || !wide;
-  const yWindow = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -60]);
-  const yTicket = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -150]);
+  const enter = (delay) => ({
+    initial: reduced ? false : { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, ease: EASE, delay },
+  });
 
   return (
-    <section ref={ref} className="relative overflow-hidden border-b border-line pb-24 pt-32 lg:min-h-[100svh] lg:pb-16 lg:pt-36">
-
-      <div className="relative z-10 mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-center gap-16 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+    <section className="relative overflow-hidden pb-16 pt-28 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-12 lg:pt-24">
+      <div className="shell grid w-full grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-20">
         <div>
-          <BlurIn text="The service desk for the SGT campus" className="font-display text-[clamp(44px,6.4vw,84px)] leading-[1.0] text-primary" delay={0.1} />
-          <motion.p
-            className="mt-6 max-w-[520px] text-[17px] leading-[28px] text-secondary"
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, ease: EASE, delay: 0.65 }}
-          >
-            Raise a hostel, IT, mess or maintenance request in a minute. It reaches the right team with a deadline, and you watch every step until it is fixed.
+          <BlurIn text="Service requests for SGT University" className="font-display text-[clamp(40px,4.6vw,80px)] leading-[1.02] text-primary" delay={0.1} />
+          <motion.p {...enter(0.55)} className="mt-6 max-w-[480px] text-[17px] leading-[28px] text-secondary">
+            Students and staff report hostel, IT, mess and maintenance problems in one form. Each request goes to the team that fixes it, with a deadline you can see.
           </motion.p>
-          <motion.div
-            className="mt-9 flex flex-wrap items-center gap-3"
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, ease: EASE, delay: 0.75 }}
-          >
+          <motion.div {...enter(0.65)} className="mt-9 flex flex-wrap items-center gap-3">
             <button className="btn-primary btn-lg group" onClick={() => go('/register')} {...withSound}>
-              Raise a request
+              Create an account
               <ArrowRight size={16} strokeWidth={1.5} className="transition-transform duration-150 group-hover:translate-x-[3px]" />
             </button>
-            <Link to="/how-it-works" className="btn-secondary btn-lg" {...withSound}>
-              See how it works
-            </Link>
+            <a href="#demo" className="btn-secondary btn-lg" {...withSound}>
+              Try the demo
+            </a>
           </motion.div>
+          <motion.dl {...enter(0.75)} className="mt-12 grid max-w-[480px] grid-cols-3 gap-6 border-t border-line pt-6">
+            {[
+              ['24 hours', 'to fix anything unsafe'],
+              ['7 categories', 'from Wi-Fi to plumbing'],
+              ['4 roles', 'each with its own screen'],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-display text-[19px] leading-none text-primary sm:text-[22px]">{k}</dt>
+                <dd className="mt-2 text-[13px] leading-[18px] text-secondary">{v}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px] lg:h-[620px]">
-          <motion.div
-            style={{ y: yWindow }}
-            initial={reduced ? false : { opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-            className="lg:absolute lg:right-0 lg:top-0 lg:w-[86%]"
-          >
-            <AppWindow />
-          </motion.div>
-          <motion.div style={{ y: yTicket }} className="mt-6 lg:absolute lg:left-0 lg:top-[236px] lg:mt-0 lg:w-[60%]">
-            <div className="origin-top-left lg:scale-[0.86]">
-              <TicketJourney />
-            </div>
-          </motion.div>
-        </div>
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 24, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
+          className="w-full"
+        >
+          <AppWindow />
+        </motion.div>
       </div>
     </section>
   );
@@ -227,7 +246,7 @@ export const STEPS = [
   {
     n: '03',
     title: 'You watch every step',
-    body: 'Each change lands in your notifications and on the ticket, with who did it and when. Nothing waits in a register.',
+    body: 'Each change lands in your notifications and on the ticket, with who did it and when. The ticket keeps the whole history.',
     tone: 'var(--c-accent-soft)',
     visual: 'track',
   },
@@ -249,22 +268,22 @@ export function StepVisual({ kind }) {
           [Wifi, 'IT and network'],
           [Plug, 'Electrical', true],
           [Utensils, 'Mess and food'],
-        ].map(([Icon, l, on]) => (
-          <div key={l} className={`flex h-12 items-center gap-2.5 rounded-[10px] border bg-surface px-3 text-sm ${on ? 'border-primary text-primary' : 'border-line text-secondary'}`}>
+        ].map(([Icon, l, on], i) => (
+          <div key={l} style={{ '--d': `${i * 70}ms` }} className={`hv-pop flex h-12 items-center gap-2.5 rounded-[10px] border bg-surface px-3 text-sm ${on ? 'hv-glow border-primary text-primary' : 'border-line text-secondary'}`}>
             <Icon size={16} strokeWidth={1.5} /> {l}
           </div>
         ))}
-        <div className="col-span-2 mt-2 flex h-12 items-center rounded-[10px] border border-line bg-surface px-3 text-sm text-primary">Fan not working in Room 214</div>
+        <div className="col-span-2 mt-2 flex h-12 items-center rounded-[10px] border border-line bg-surface px-3 text-sm text-primary"><span className="hv-caret">Fan not working in Room 214</span></div>
       </div>
     );
   if (kind === 'assign')
     return (
       <div className="space-y-2 rounded-[14px] border border-line bg-surface p-4">
         <p className="text-xs text-muted">Department</p>
-        <div className="flex h-10 items-center rounded-lg border border-line px-3 text-sm">Maintenance</div>
+        <div className="hv-pop flex h-10 items-center rounded-lg border border-line px-3 text-sm">Maintenance</div>
         <p className="pt-2 text-xs text-muted">Owner</p>
         {['Ravi Kumar', 'Sunil, electrician'].map((n, i) => (
-          <div key={n} className={`flex h-10 items-center gap-3 rounded-lg px-3 text-sm ${i === 0 ? 'bg-accent-soft text-primary' : 'text-secondary'}`}>
+          <div key={n} style={{ '--d': `${120 + i * 90}ms` }} className={`hv-slide flex h-10 items-center gap-3 rounded-lg px-3 text-sm ${i === 0 ? 'hv-glow bg-accent-soft text-primary' : 'text-secondary'}`}>
             <span className="grid h-6 w-6 place-items-center rounded-full bg-surface text-[11px]">{n[0]}</span>
             {n}
           </div>
@@ -279,8 +298,8 @@ export function StepVisual({ kind }) {
           ['Work started, part ordered', '10:05'],
           ['Regulator replaced', '11:40'],
         ].map(([t, time], i) => (
-          <div key={t} className="flex items-center gap-3 rounded-[12px] border border-line bg-surface px-4 py-3" style={{ boxShadow: 'var(--shadow-sm)' }}>
-            <Bell size={16} strokeWidth={1.5} className={i === 2 ? 'text-success' : 'text-accent'} />
+          <div key={t} className="hv-slide flex items-center gap-3 rounded-[12px] border border-line bg-surface px-4 py-3" style={{ boxShadow: 'var(--shadow-sm)', '--d': `${i * 110}ms` }}>
+            <Bell size={16} strokeWidth={1.5} style={{ '--d': `${i * 110}ms` }} className={`hv-ring ${i === 2 ? 'text-success' : 'text-accent'}`} />
             <span className="flex-1 text-sm text-primary">{t}</span>
             <span className="mono text-xs text-muted">{time}</span>
           </div>
@@ -292,11 +311,11 @@ export function StepVisual({ kind }) {
       <p className="text-sm text-primary">Is it fixed</p>
       <div className="mt-3 flex gap-1.5">
         {[1, 2, 3, 4, 5].map((s) => (
-          <Star key={s} size={26} strokeWidth={1.5} style={{ color: 'var(--c-star)', fill: s <= 4 ? 'var(--c-star)' : 'transparent' }} />
+          <Star key={s} size={26} strokeWidth={1.5} className="hv-fill" style={{ color: 'var(--c-star)', fill: s <= 4 ? 'var(--c-star)' : 'transparent', '--d': `${(s - 1) * 80}ms` }} />
         ))}
       </div>
       <div className="mt-4 flex gap-2">
-        <span className="btn-primary h-9 text-[13px]">Confirm and close</span>
+        <span className="btn-primary hv-glow h-9 text-[13px]">Confirm and close</span>
         <span className="btn-secondary h-9 text-[13px]">Reopen</span>
       </div>
     </div>
@@ -329,7 +348,7 @@ export function MiniChart() {
         <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="var(--c-line)" />
       ))}
       <path d="M0 70 C 40 66, 60 50, 100 52 S 160 30, 200 34 S 260 14, 300 18 L300 90 L0 90Z" fill="var(--c-accent-soft)" />
-      <path d="M0 70 C 40 66, 60 50, 100 52 S 160 30, 200 34 S 260 14, 300 18" fill="none" stroke="var(--c-accent)" strokeWidth="2" />
+      <path className="hv-draw" pathLength="1" d="M0 70 C 40 66, 60 50, 100 52 S 160 30, 200 34 S 260 14, 300 18" fill="none" stroke="var(--c-accent)" strokeWidth="2" />
       <path d="M0 78 C 50 76, 80 66, 120 64 S 200 52, 300 40" fill="none" stroke="var(--c-text-3)" strokeWidth="1.5" strokeDasharray="4 4" />
     </svg>
   );
@@ -345,7 +364,7 @@ export const SLA = [
 
 export function Deadlines() {
   return (
-    <section id="deadlines" className="mx-auto max-w-[1240px] px-5 py-28 sm:px-8">
+    <section id="deadlines" className="shell py-28">
       <div className="mb-14 max-w-[680px]">
         <h2 className="font-display text-[clamp(36px,4.6vw,60px)] leading-[1.04]">Every request gets a deadline the moment it is raised</h2>
         <p className="mt-5 max-w-[520px] text-[16px] leading-[26px] text-secondary">An hourly check flags anything past its deadline, so slow departments show up in the numbers.</p>
@@ -371,14 +390,14 @@ export function Deadlines() {
 export function Close() {
   const go = useCurtain();
   return (
-    <section className="px-5 pb-10 sm:px-8">
+    <section className="shell pb-10">
       {/* #5 Halftone: a printed-dot texture on the pine band */}
-      <div className="halftone relative mx-auto max-w-[1240px] overflow-hidden rounded-[28px] bg-pine px-8 py-20 text-center sm:px-16">
+      <div className="halftone relative w-full overflow-hidden rounded-[28px] bg-pine px-8 py-20 text-center sm:px-16">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-[18px] bg-body">
           <LogoMark size={40} />
         </span>
         <h2 className="font-display mx-auto mt-8 max-w-[760px] text-[clamp(36px,5vw,64px)] leading-[1.04] text-on-inverted">Campus360 for students and staff at SGT</h2>
-        <p className="mx-auto mt-5 max-w-[460px] text-[16px] leading-[26px] text-on-inverted/80">Sign up with your college email and raise your first request today.</p>
+        <p className="mx-auto mt-5 max-w-[460px] text-[16px] leading-[26px] text-on-inverted/80">Students sign up and start at once. Faculty accounts open after an admin approves them.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <button className="btn btn-lg group bg-body text-primary hover:bg-surface" onClick={() => go('/register')} {...withSound}>
             Create an account

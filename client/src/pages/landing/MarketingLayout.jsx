@@ -32,7 +32,7 @@ function Nav() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? 'border-b border-line bg-body/80 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent'}`}>
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-5 sm:px-8">
+      <div className="shell flex h-16 items-center gap-6 ">
         <Logo draw />
         <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Pages">
           {PAGES.map(([to, label]) => (
@@ -109,7 +109,7 @@ function Footer() {
   const go = useCurtain();
   return (
     <footer className="overflow-hidden border-t border-line pt-16">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-8">
+      <div className="shell grid gap-10 sm:grid-cols-[1.4fr_1fr_1fr] ">
         <div>
           <Logo />
           <p className="mt-4 max-w-[320px] text-[14px] leading-[22px] text-secondary">The service desk for SGT University, Gurugram. An MCA project by Jatin.</p>
@@ -146,8 +146,7 @@ function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mono mx-auto mt-14 flex max-w-[1240px] justify-between px-5 text-xs text-muted sm:px-8">
-        <span>MCA · SGT University</span>
+      <div className="shell mono mt-14 flex justify-end text-xs text-muted">
         <span>2026</span>
       </div>
       {/* Fade-out wordmark */}
@@ -189,7 +188,7 @@ export default function MarketingLayout({ children }) {
 export function PageIntro({ eyebrow, title, lead, children, aside }) {
   return (
     <section className="border-b border-line pb-16 pt-32 sm:pb-24 sm:pt-40">
-      <div className={`mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-12 px-5 sm:px-8 ${aside ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20' : ''}`}>
+      <div className={`shell grid grid-cols-[minmax(0,1fr)] gap-12 ${aside ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20' : ''}`}>
         <div>
           <h1 className="font-display max-w-[900px] text-[clamp(40px,5.4vw,72px)] leading-[1.04] text-primary">{title}</h1>
           {lead && <p className="mt-6 max-w-[560px] text-[17px] leading-[28px] text-secondary">{lead}</p>}

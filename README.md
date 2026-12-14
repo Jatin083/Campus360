@@ -29,15 +29,19 @@ When `MONGO_URI` is empty, the API starts a temporary **in-memory MongoDB** and 
 
 ### Demo accounts
 
-All demo accounts use the password `password123`. The login page also has one-click demo buttons in development.
+All demo accounts use the password `password123`. The login page has one-click buttons for the first four.
 
-| Role | Email |
-|---|---|
-| Student | student@campus360.edu |
-| Faculty | faculty@campus360.edu |
-| Service team (Maintenance) | maintenance@campus360.edu |
-| Service team (IT) | it@campus360.edu |
-| Admin | admin@campus360.edu |
+| Role | Name | Email |
+|---|---|---|
+| Student | Jatin | student@campus360.edu |
+| Faculty | Faculty Demo | faculty@campus360.edu |
+| Service team (Maintenance) | Ravi Kumar | maintenance@campus360.edu |
+| Service team (IT) | Neha IT | it@campus360.edu |
+| Admin | Priya Admin | admin@campus360.edu |
+
+Students can use the app as soon as they sign up. Faculty sign-ups wait for an admin: **Admin → Users → Waiting approval → Approve**.
+
+Login is limited to 30 **failed** attempts per 15 minutes per network, so a whole class on one college Wi-Fi can use the demo accounts at the same time. Sign-up is limited to 20 accounts per hour per network.
 
 ---
 
@@ -136,7 +140,7 @@ See `server/.env.example` and `client/.env.example`.
 | `CLIENT_URL` | Frontend origin. Used by CORS and in email links. |
 | `CLOUDINARY_URL` | Optional. Without it, uploads are saved to `server/uploads`. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Optional. Without them, emails are printed to the console. |
-| `VITE_API_URL` (client) | API origin in production, e.g. `https://campus360-api.onrender.com` |
+| `VITE_API_URL` (client) | API origin in production, e.g. `https://<your-api>.onrender.com` |
 
 To load demo data into a real database:
 
@@ -177,19 +181,14 @@ Pushing to `main` redeploys both services automatically.
 - **Type:** Geist for the interface, Geist Mono for figures, Instrument Serif for landing headlines.
 - **Signature:** every request carries a ticket number (`C360-XXXXX`) and a route from Raised to Closed.
 - **Tokens:** semantic roles (`text-primary`, `bg-surface`, `border-line`) and timing tokens, borrowed from Meta's Astryx design system.
-- **Landing page (`/` for visitors):** built with ideas from a "make your site look less AI-made" reel:
-  - a grainy gradient and paper grain in the hero
-  - blur-in headline words
-  - a hero collage that drifts in parallax
-  - a marquee of the services covered
-  - a word-by-word reveal scrubbed to the scroll
-  - stacking scroll cards for the four steps
-  - spotlight cards
-  - scrambled deadline figures
-  - a halftone call-to-action band
-  - a fade-out footer wordmark
-  - a pine curtain page transition into log in and sign up
-  - optional click, hover and toggle sounds (Web Audio, off by default)
+- **Landing page (`/` for visitors):** full-width layout, written in plain words.
+  - Hero with a working copy of the request screen: click a request to open it.
+  - The four steps (raise, assign, track, rate), each with a small live screen.
+  - A bento of the features with working mini demos: book a free hour in a lab, claim a found item, and watch an alert pass from admin to staff to student.
+  - A home screen for each role, and a table of who can do what.
+  - Every card visual animates on hover (chips pop, stars fill, bells ring, booked hours stripe), and restarts each time.
+- **Colour picker:** 5 backgrounds (cream, white, stone, sand, dark) and 5 accents (pine, orange, blue, red, gold), saved in the browser and applied before the first paint, across the landing page and the app.
+- **Log in and sign up** fit on one screen with no scrolling.
 - **Motion libraries:** Motion (`motion/react`), GSAP (the ticket journey), anime.js (the logo and the ticket route) and Lenis (smooth scrolling). All respect `prefers-reduced-motion`.
 - **Skills used:** [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir), CC BY 4.0) and [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT).
 

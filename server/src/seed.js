@@ -56,7 +56,7 @@ async function seed({ reset = false, quiet = false } = {}) {
   const arjun = await mk({ name: 'Arjun Warden', email: 'hostel@campus360.edu', role: 'staff', department: hostel._id });
   const meena = await mk({ name: 'Meena Mess', email: 'mess@campus360.edu', role: 'staff', department: mess._id });
   const gopal = await mk({ name: 'Gopal Office', email: 'office@campus360.edu', role: 'staff', department: general._id });
-  const shweta = await mk({ name: 'Shweta Prakash', email: 'faculty@campus360.edu', role: 'faculty', department: cse._id });
+  const shweta = await mk({ name: 'Faculty Demo', email: 'faculty@campus360.edu', role: 'faculty', department: cse._id });
   const drVerma = await mk({ name: 'Dr. Rajesh Verma', email: 'verma@campus360.edu', role: 'faculty', department: mgmt._id });
   const jatin = await mk({ name: 'Jatin', email: 'student@campus360.edu', role: 'student', department: cse._id, year: 1 });
   const aisha = await mk({ name: 'Aisha Khan', email: 'aisha@campus360.edu', role: 'student', department: cse._id, year: 2 });

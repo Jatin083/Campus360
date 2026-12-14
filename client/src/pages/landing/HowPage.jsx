@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import MarketingLayout, { PageIntro } from './MarketingLayout';
+import { SectionHead } from './blocks';
 import { Close, STEPS, StepVisual } from './sections';
 import TicketJourney from '../../components/TicketJourney';
 import DemoAccounts from '../../components/DemoAccounts';
@@ -28,33 +29,27 @@ const FAQ = [
   ['Who sees my rating?', 'The staff member and the admin. Ratings of two stars or less are flagged so the admin reviews them.'],
 ];
 
-function SectionHead({ eyebrow, title, lead }) {
-  return (
-    <div className="mb-12 max-w-[640px]">
-      <h2 className="font-display text-[clamp(32px,3.8vw,48px)] leading-[1.08]">{title}</h2>
-      {lead && <p className="mt-4 text-[16px] leading-[26px] text-secondary">{lead}</p>}
-    </div>
-  );
-}
-
 /** The four steps on one route line, the same line a ticket shows. */
 function Steps() {
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8">
-      <SectionHead eyebrow="The four steps" title="One request, four people, one record" />
+    <section className="shell py-20 lg:py-24">
+      <SectionHead eyebrow="The four steps" title="Who handles each step" />
       <ol className="relative">
         <span aria-hidden="true" className="absolute bottom-6 left-[11px] top-6 w-px bg-line-strong" />
         {STEPS.map((s) => (
-          <li key={s.n} className="relative grid gap-8 pb-16 pl-12 last:pb-0 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-20">
+          <li key={s.n} className="group relative grid gap-8 pb-16 pl-12 last:pb-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20">
             <span aria-hidden="true" className="absolute left-0 top-1 grid h-6 w-6 place-items-center rounded-full border-2 border-accent bg-body">
               <span className="h-2 w-2 rounded-full bg-accent" />
             </span>
             <div>
-              <h3 className="mt-2 text-[24px] leading-[1.25] text-primary">{s.title}</h3>
+              <p className="mono text-sm text-muted">{s.n}</p>
+              <h3 className="mt-2 text-[28px] leading-[1.2] text-primary">{s.title}</h3>
               <p className="mt-3 max-w-[480px] text-[16px] leading-[26px] text-secondary">{s.body}</p>
             </div>
-            <div className="w-full max-w-[420px]">
-              <StepVisual kind={s.visual} />
+            <div className="flex min-h-[260px] items-center justify-center rounded-[22px] border border-line px-8 py-8 transition-transform duration-200 group-hover:-translate-y-0.5" style={{ background: 'var(--c-accent-soft)' }}>
+              <div className="w-full max-w-[420px]">
+                <StepVisual kind={s.visual} />
+              </div>
             </div>
           </li>
         ))}
@@ -65,8 +60,8 @@ function Steps() {
 
 function Rules() {
   return (
-    <section className="border-t border-line bg-paper/60">
-      <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8">
+    <section className="border-t border-line">
+      <div className="shell py-20 lg:py-24">
         <SectionHead eyebrow="Status rules" title="Who can move a request, and when" lead="The server checks every move. Any other move is refused, and each change is saved with who made it and when." />
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
@@ -106,7 +101,7 @@ function Rules() {
 function Deadlines() {
   return (
     <section className="border-t border-line">
-      <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8">
+      <div className="shell py-20 lg:py-24">
         <SectionHead eyebrow="Deadlines" title="Priority sets the deadline the moment a request is raised" lead="An hourly check flags anything past its deadline, so slow departments show up in the numbers." />
         <ul className="divide-y divide-line border-y border-line">
           {DEADLINES.map(([p, time, example, overdue, tone]) => (
@@ -128,9 +123,9 @@ function Deadlines() {
 
 function Faq() {
   return (
-    <section className="border-t border-line bg-paper/60">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.5fr]">
-        <SectionHead eyebrow="Questions" title="Questions students ask first" />
+    <section className="border-t border-line">
+      <div className="shell grid gap-12 py-24 lg:grid-cols-[1fr_1.5fr]">
+        <h2 className="font-display text-[clamp(36px,4.4vw,72px)] leading-[1.02]">Questions students ask first</h2>
         <dl className="divide-y divide-line border-y border-line">
           {FAQ.map(([q, a]) => (
             <div key={q} className="py-6">
@@ -147,7 +142,7 @@ function Faq() {
 export function TryDemo() {
   return (
     <section id="demo" className="border-t border-line">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
+      <div className="shell grid gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
         <div>
           <h2 className="font-display text-[clamp(32px,3.8vw,48px)] leading-[1.08]">Walk a request through all four roles</h2>
           <p className="mt-4 max-w-[480px] text-[16px] leading-[26px] text-secondary">

@@ -25,31 +25,57 @@ export function BlurIn({ text, className = '', delay = 0, as: Tag = 'h1' }) {
   );
 }
 
-/** #10 Word-by-word reveal, scrubbed to the scroll inside its own pinned section. */
-export function WordReveal({ text, highlight = [] }) {
+/** #10 Word-by-word reveal, scrubbed to the scroll inside its own pinned section.
+ *  `cards` are keyed to highlighted words: each card lights up when its word is read. */
+export function WordReveal({ text, highlight = [], cards = [] }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const words = text.split(' ');
+  const clean = (w) => w.replace(/[.,]/g, '');
+  const range = (i) => {
+    const start = (i / words.length) * 0.8;
+    return [start, start + (1.6 / words.length) * 0.8];
+  };
   return (
-    <section ref={ref} className="relative" style={{ height: reduced ? 'auto' : '220vh' }} aria-label="Why Campus360">
-      <div className={`${reduced ? '' : 'sticky top-0'} flex min-h-screen items-center`}>
-        <p className="font-display mx-auto max-w-[1080px] px-6 text-[clamp(34px,5.4vw,72px)] leading-[1.08] text-primary">
-          {words.map((w, i) => {
-            const start = i / words.length;
-            const end = start + 1.6 / words.length;
-            return <Word key={i} progress={scrollYProgress} range={[start * 0.85, end * 0.85]} word={w} accent={highlight.includes(w.replace(/[.,]/g, ''))} reduced={reduced} />;
-          })}
-        </p>
+    <section ref={ref} className="relative border-t border-line" style={{ height: reduced ? 'auto' : '140vh' }} aria-label="Why Campus360">
+      <div className={`${reduced ? 'py-24' : 'sticky top-0 min-h-screen'} flex items-center`}>
+        <div className="shell w-full py-16">
+          <p className="font-display max-w-[1280px] text-[clamp(30px,4.6vw,76px)] leading-[1.1] text-primary">
+            {words.map((w, i) => (
+              <Word key={i} progress={scrollYProgress} range={range(i)} word={w} accent={highlight.includes(clean(w))} reduced={reduced} />
+            ))}
+          </p>
+          {cards.length > 0 && (
+            <div className="mt-14 grid gap-4 sm:grid-cols-3">
+              {cards.map((c) => {
+                const i = words.findIndex((w) => clean(w) === c.word);
+                return <RevealCard key={c.word} card={c} progress={scrollYProgress} at={range(Math.max(0, i))[1]} reduced={reduced} />;
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </section>
+  );
+}
+
+function RevealCard({ card, progress, at, reduced }) {
+  const opacity = useTransform(progress, [at - 0.04, at + 0.02], [0.35, 1]);
+  const y = useTransform(progress, [at - 0.04, at + 0.02], [10, 0]);
+  return (
+    <motion.div style={reduced ? undefined : { opacity, y }} className="rounded-[18px] border border-line bg-body p-5">
+      <p className="text-[13px] text-secondary">{card.label}</p>
+      <p className="mt-2 text-[18px] text-primary">{card.value}</p>
+      <p className="mt-1 text-[13px] text-muted">{card.note}</p>
+    </motion.div>
   );
 }
 
 function Word({ progress, range, word, accent, reduced }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
   return (
-    <motion.span style={{ opacity: reduced ? 1 : opacity }} className={accent ? 'text-brick' : undefined}>
+    <motion.span style={{ opacity: reduced ? 1 : opacity }} className={accent ? 'text-accent' : undefined}>
       {word}{' '}
     </motion.span>
   );

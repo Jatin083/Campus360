@@ -2,14 +2,15 @@ import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Minus } from 'lucide-react';
 import MarketingLayout, { PageIntro } from './MarketingLayout';
+import { SectionHead } from './blocks';
 import { Close } from './sections';
 import { LogoMark } from '../../components/Logo';
 import { EASE, spring } from '../../lib/motion';
 import { sound } from '../../lib/sound';
 
-const TONES = ['var(--c-pine)', 'var(--c-lawn)', 'var(--c-sun)', 'var(--c-brick)'];
+export const TONES = ['var(--c-pine)', 'var(--c-lawn)', 'var(--c-sun)', 'var(--c-brick)'];
 
-const ROLES = [
+export const ROLES = [
   {
     name: 'Students',
     who: 'Jatin, MCA year 1',
@@ -24,7 +25,7 @@ const ROLES = [
   },
   {
     name: 'Faculty',
-    who: 'Shweta Prakash, Computer Science',
+    who: 'Faculty Demo, Computer Science',
     line: 'Book a lab for a practical, tell first-years about orientation, and report a dead projector before the next lecture.',
     can: ['Book labs and seminar halls', 'Post notices to a role, department or year', 'Raise requests for classrooms', 'Approved by the admin on sign-up'],
     stats: [['Bookings this week', '3'], ['Notices posted', '2'], ['Open requests', '1']],
@@ -60,7 +61,7 @@ const ROLES = [
   },
 ];
 
-function HomeScreen({ role, tone }) {
+export function HomeScreen({ role, tone }) {
   return (
     <div className="overflow-hidden rounded-[18px] border border-line bg-surface" style={{ boxShadow: 'var(--shadow-float)' }}>
       <div className="flex h-11 items-center gap-3 border-b border-line px-4">
@@ -72,8 +73,8 @@ function HomeScreen({ role, tone }) {
         </span>
       </div>
       <div className="grid grid-cols-3 divide-x divide-line border-b border-line">
-        {role.stats.map(([k, v]) => (
-          <div key={k} className="px-4 py-3">
+        {role.stats.map(([k, v], i) => (
+          <div key={k} className="hv-pop px-4 py-3" style={{ '--d': `${i * 80}ms` }}>
             <p className="truncate text-[11px] text-secondary">{k}</p>
             <p className="num mt-1 text-xl text-primary">{v}</p>
           </div>
@@ -81,8 +82,8 @@ function HomeScreen({ role, tone }) {
       </div>
       <p className="px-4 pb-1 pt-4 text-[12px] text-primary">{role.listTitle}</p>
       <ul className="divide-y divide-line">
-        {role.list.map(([a, b, c]) => (
-          <li key={a + b} className="flex items-center gap-3 px-4 py-3">
+        {role.list.map(([a, b, c], i) => (
+          <li key={a + b} className="hv-slide flex items-center gap-3 px-4 py-3" style={{ '--d': `${i * 100}ms` }}>
             <span className="mono w-[74px] shrink-0 text-[10px] text-muted">{a}</span>
             <span className="min-w-0 flex-1 truncate text-[12px] text-primary">{b}</span>
             <span className={`mono shrink-0 text-[10px] ${c.includes('overdue') ? 'text-danger' : 'text-muted'}`}>{c}</span>
@@ -103,7 +104,7 @@ function RoleSwitcher() {
   };
 
   return (
-    <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
+    <section className="shell pb-24">
       <div role="tablist" aria-label="Roles" className="mb-12 flex gap-1 overflow-x-auto rounded-[14px] border border-line bg-surface p-1 sm:inline-flex">
         {ROLES.map((r, n) => (
           <button
@@ -123,7 +124,7 @@ function RoleSwitcher() {
         <motion.div
           key={i}
           role="tabpanel"
-          className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+          className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
@@ -142,7 +143,9 @@ function RoleSwitcher() {
               ))}
             </ul>
           </div>
-          <HomeScreen role={role} tone={TONES[i]} />
+          <div className="group rounded-[24px] border border-line p-6 sm:p-10" style={{ background: 'var(--c-accent-soft)' }}>
+            <HomeScreen role={role} tone={TONES[i]} />
+          </div>
         </motion.div>
       </AnimatePresence>
     </section>
@@ -163,11 +166,10 @@ const MATRIX = [
 
 function Matrix() {
   return (
-    <section className="border-t border-line bg-paper/60">
-      <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8">
-        <h2 className="font-display max-w-[640px] text-[clamp(32px,3.8vw,50px)] leading-[1.06]">Who can do what</h2>
-        <p className="mt-4 max-w-[520px] text-[16px] leading-[26px] text-secondary">The server checks every action against this table, so a student can never assign a request and staff can only move the jobs given to them.</p>
-        <div className="card mt-12 overflow-x-auto">
+    <section className="border-t border-line">
+      <div className="shell py-20 lg:py-24">
+        <SectionHead title="Who can do what" lead="The server checks every action against this table, so a student can never assign a request and staff can only move the jobs given to them." />
+        <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-line text-left text-xs text-muted">
@@ -204,7 +206,7 @@ function Matrix() {
 export default function RolesPage() {
   return (
     <MarketingLayout>
-      <PageIntro eyebrow="Roles" title="Four roles, each with its own home screen" lead="Everyone signs in at the same address and sees only their own work. Pick a role to see the screen it opens on." />
+      <PageIntro eyebrow="Roles" title="A home screen for each role" lead="Everyone signs in at the same address and sees only their own work. Pick a role to see the screen it opens on." />
       <RoleSwitcher />
       <Matrix />
       <div className="pt-24">

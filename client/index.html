@@ -12,7 +12,11 @@
     <title>Campus360</title>
     <script>
       // Apply the saved colour theme before the first paint, so there is no flash.
-      try { var t = localStorage.getItem('c360_theme'); if (t === 'orange' || t === 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+      try {
+        var r = document.documentElement, t = localStorage.getItem('c360_theme'), b = localStorage.getItem('c360_bg');
+        if (['orange', 'blue', 'red', 'gold'].indexOf(t) > -1) r.setAttribute('data-theme', t);
+        if (['white', 'stone', 'sand', 'dark'].indexOf(b) > -1) r.setAttribute('data-bg', b);
+      } catch (e) {}
     </script>
   </head>
   <body>
