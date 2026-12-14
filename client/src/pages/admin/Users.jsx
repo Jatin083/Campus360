@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import api, { errMsg } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { ROLES } from '../../lib/constants';
@@ -84,7 +85,23 @@ export default function Users() {
   const { user: me } = useAuth();
   const [data, setData] = useState(null);
   const [departments, setDepartments] = useState([]);
-  const [filters, setFilters] = useState({ role: '', q: '', page: 1 });
+  const [params] = useSearchParams();
+  const [filters, setFilters] = useState({ role: '', q: '', pending: params.get('pending') === 'true' ? 'true' : '', page: 1 });
+  const [actionError, setActionError] = useState('');
+  const [approving, setApproving] = useState('');
+
+  const approve = async (u) => {
+    setApproving(u._id);
+    setActionError('');
+    try {
+      await api.patch(`/users/${u._id}`, { active: true });
+      load();
+    } catch (err) {
+      setActionError(errMsg(err));
+    } finally {
+      setApproving('');
+    }
+  };
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState(null);
 
@@ -109,7 +126,12 @@ export default function Users() {
           <option value="">All roles</option>
           {Object.entries(ROLES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        <select className="input sm:w-48" value={filters.pending} onChange={(e) => setFilters({ ...filters, pending: e.target.value, page: 1 })}>
+          <option value="">All statuses</option>
+          <option value="true">Waiting approval</option>
+        </select>
       </div>
+      <Alert>{actionError}</Alert>
 
       {!data ? (
         <PageLoader />
@@ -136,9 +158,18 @@ export default function Users() {
                     <td className="px-5 py-3">{ROLES[u.role]}{u.year ? ` · Y${u.year}` : ''}</td>
                     <td className="px-5 py-3">{u.department?.name || '—'}</td>
                     <td className="px-5 py-3">
-                      <span className="tag"><span className="dot" style={{ background: u.active ? 'var(--c-success)' : 'var(--c-text-3)' }} />{u.active ? 'Active' : 'Disabled'}</span>
+                      {u.pendingApproval ? (
+                        <span className="tag"><span className="dot" style={{ background: 'var(--c-warning)' }} />Waiting approval</span>
+                      ) : (
+                        <span className="tag"><span className="dot" style={{ background: u.active ? 'var(--c-success)' : 'var(--c-text-3)' }} />{u.active ? 'Active' : 'Disabled'}</span>
+                      )}
                     </td>
-                    <td className="px-5 py-3 text-right">
+                    <td className="whitespace-nowrap px-5 py-3 text-right">
+                      {u.pendingApproval && (
+                        <button className="btn-primary mr-2 h-8 text-[13px]" disabled={approving === u._id} onClick={() => approve(u)}>
+                          {approving === u._id ? 'Approving…' : 'Approve'}
+                        </button>
+                      )}
                       <button className="btn-ghost h-8 text-[13px]" onClick={() => setEditing(u)}>Edit</button>
                     </td>
                   </tr>
